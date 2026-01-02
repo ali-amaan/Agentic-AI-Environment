@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture Diagrams - Agentic AI System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            color: #60a5fa;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+        
+        .subtitle {
+            font-size: 1.125rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+        
+        .diagram-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .diagram-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(96, 165, 250, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        
+        .diagram-number {
+            display: inline-block;
+            background: rgba(96, 165, 250, 0.2);
+            color: #60a5fa;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+        
+        .diagram-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+        }
+        
+        .diagram-description {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+        
+        .info-box {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .info-box h2 {
+            font-size: 1.25rem;
+            color: #c4b5fd;
+            margin-bottom: 12px;
+        }
+        
+        .info-box p {
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .info-box li {
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            padding: 6px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+        
+        .info-box li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #8b5cf6;
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        footer p {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Architecture Diagrams</h1>
+            <p class="subtitle">
+                Comprehensive technical diagrams for the Agentic AI multi-agent analysis system
+            </p>
+        </header>
+
+        <div class="info-box">
+            <h2>📚 Thesis Documentation</h2>
+            <p>
+                These architecture diagrams are designed for academic thesis documentation, 
+                providing technically detailed views of the system's implementation.
+            </p>
+            <p>
+                <span class="badge">Publication-ready</span>
+                <span class="badge">High-resolution</span>
+                <span class="badge">Mermaid.js</span>
+                <span class="badge">Version-controlled</span>
+            </p>
+        </div>
+
+        <div class="diagram-grid">
+            <a href="01-system-overview.html" class="diagram-card">
+                <div class="diagram-number">Diagram 01</div>
+                <h3 class="diagram-title">System Architecture Overview</h3>
+                <p class="diagram-description">
+                    High-level view of the entire system showing client layer, API layer, 
+                    stage execution engine, agent system, and external services integration.
+                </p>
+            </a>
+
+            <a href="02-backend-architecture.html" class="diagram-card">
+                <div class="diagram-number">Diagram 02</div>
+                <h3 class="diagram-title">Backend Architecture</h3>
+                <p class="diagram-description">
+                    Detailed backend implementation with API routes, WebSocket layer, 
+                    core modules, stage implementations, and storage layers.
+                </p>
+            </a>
+
+            <a href="03-frontend-architecture.html" class="diagram-card">
+                <div class="diagram-number">Diagram 03</div>
+                <h3 class="diagram-title">Frontend Architecture</h3>
+                <p class="diagram-description">
+                    React component hierarchy, state management, routing, and UI component 
+                    organization with Zustand and WebSocket hooks.
+                </p>
+            </a>
+
+            <a href="04-agent-system.html" class="diagram-card">
+                <div class="diagram-number">Diagram 04</div>
+                <h3 class="diagram-title">Multi-Agent System</h3>
+                <p class="diagram-description">
+                    Agent orchestration pattern with manager-specialist delegation, 
+                    parallel execution, and agents-as-tools architecture.
+                </p>
+            </a>
+
+            <a href="05-data-flow.html" class="diagram-card">
+                <div class="diagram-number">Diagram 05</div>
+                <h3 class="diagram-title">Data Flow Architecture</h3>
+                <p class="diagram-description">
+                    Sequence diagram showing end-to-end data flow from session initialization 
+                    through LLM interaction to file generation.
+                </p>
+            </a>
+
+            <a href="06-stage-workflow.html" class="diagram-card">
+                <div class="diagram-number">Diagram 06</div>
+                <h3 class="diagram-title">Stage Workflow Patterns</h3>
+                <p class="diagram-description">
+                    Detailed workflow patterns for all 5 autonomy stages from reactive 
+                    single-call to conversational multi-agent.
+                </p>
+            </a>
+
+            <a href="07-technology-stack.html" class="diagram-card">
+                <div class="diagram-number">Diagram 07</div>
+                <h3 class="diagram-title">Technology Stack</h3>
+                <p class="diagram-description">
+                    Complete technology inventory including React, FastAPI, OpenAI APIs, 
+                    Neo4j, and all frameworks and libraries used.
+                </p>
+            </a>
+
+            <a href="08-integration-deployment.html" class="diagram-card">
+                <div class="diagram-number">Diagram 08</div>
+                <h3 class="diagram-title">Integration & Deployment</h3>
+                <p class="diagram-description">
+                    Development environment, external service integration, build processes, 
+                    and deployment architecture.
+                </p>
+            </a>
+        </div>
+
+        <div class="info-box">
+            <h2>📖 Usage Guide</h2>
+            <ul>
+                <li>Click any diagram card to view the full interactive diagram</li>
+                <li>Use browser screenshot tools to capture images for your thesis</li>
+                <li>Run <code>generate-images.py</code> or <code>generate-images.js</code> to create PNG files</li>
+                <li>See <code>README.md</code> for detailed documentation and thesis integration guidelines</li>
+                <li>See <code>SCREENSHOTS.md</code> for instructions on generating high-resolution images</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p>
+                Architecture diagrams for Agentic AI System<br>
+                Master's Thesis • Aalto University • IDBM Programme • 2024–2025
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,179 @@
+PROPRIETARY SOFTWARE LICENSE
+
+Copyright (c) 2024-2025 Ali Amaan. All Rights Reserved.
+
+================================================================================
+                            AI WORKFORCE RESEARCH PLATFORM
+              GraphRAG-Enhanced Multi-Agent Systems for Organizational Research
+================================================================================
+
+NOTICE: This software and associated documentation files (the "Software") are
+proprietary and confidential. This Software is developed as part of academic
+research at Aalto University School of Business.
+
+================================================================================
+                                LICENSE TERMS
+================================================================================
+
+1. OWNERSHIP
+   ----------
+   The Software is owned by Ali Amaan and is protected by copyright laws and
+   international treaty provisions. The author retains all rights, title, and
+   interest in and to the Software, including all intellectual property rights.
+
+2. GRANT OF LICENSE
+   -----------------
+   NO LICENSE IS GRANTED. This Software is provided for reference and academic
+   review purposes only. By accessing this repository, you acknowledge that:
+
+   a) You do NOT have permission to copy, modify, merge, publish, distribute,
+      sublicense, or sell copies of the Software.
+
+   b) You do NOT have permission to use the Software for commercial purposes.
+
+   c) You do NOT have permission to create derivative works based on the
+      Software.
+
+   d) You do NOT have permission to reverse engineer, decompile, or
+      disassemble the Software.
+
+3. ACADEMIC USE
+   ------------
+   Limited permissions may be granted for academic purposes under the following
+   conditions:
+
+   a) CITATION: Any academic reference to this work must include proper
+      citation as specified in the README.md file.
+
+   b) REVIEW: Academic reviewers and thesis committee members may access the
+      Software for evaluation purposes.
+
+   c) COLLABORATION: Collaborators explicitly authorized by the author may
+      contribute to the Software under the terms specified in CONTRIBUTING.md.
+
+4. RESTRICTIONS
+   ------------
+   You may NOT:
+
+   a) Redistribute the Software in whole or in part, in any form or medium,
+      without explicit written permission from the author.
+
+   b) Remove or modify any copyright notices, license information, or
+      proprietary markings.
+
+   c) Use the Software in any way that violates applicable laws or regulations.
+
+   d) Use the Software in any way that could damage the reputation of the
+      author or Aalto University.
+
+   e) Claim ownership or authorship of the Software or any portion thereof.
+
+   f) Use the Software for any commercial purpose, including but not limited
+      to selling, licensing, or providing commercial services.
+
+5. THIRD-PARTY COMPONENTS
+   ----------------------
+   This Software may include or depend on third-party components that are
+   subject to their own license terms. Such components include but are not
+   limited to:
+
+   - Graphiti Core and MCP Server (see graphiti/LICENSE)
+   - Open-source npm packages (see frontend/package.json)
+   - Open-source Python packages (see backend/requirements.txt)
+
+   The use of third-party components is subject to their respective licenses.
+   This license applies only to the original code and content created by the
+   author.
+
+6. CONTRIBUTIONS
+   -------------
+   Any contributions to the Software are subject to the terms specified in
+   CONTRIBUTING.md. By submitting a contribution, you agree to grant the
+   author full rights to use, modify, and distribute your contribution as
+   part of the Software.
+
+7. DISCLAIMER OF WARRANTY
+   ----------------------
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+   THE AUTHOR MAKES NO REPRESENTATIONS OR WARRANTIES REGARDING THE ACCURACY,
+   RELIABILITY, COMPLETENESS, OR TIMELINESS OF THE SOFTWARE OR ITS OUTPUT.
+
+   THIS SOFTWARE IS DEVELOPED FOR ACADEMIC RESEARCH PURPOSES AND SHOULD NOT
+   BE RELIED UPON FOR PRODUCTION USE OR CRITICAL DECISION-MAKING.
+
+8. LIMITATION OF LIABILITY
+   -----------------------
+   IN NO EVENT SHALL THE AUTHOR, AALTO UNIVERSITY, OR ANY AFFILIATED PARTIES
+   BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION
+   OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION
+   WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+   THIS INCLUDES BUT IS NOT LIMITED TO:
+   - Direct, indirect, incidental, special, or consequential damages
+   - Loss of profits, data, or business opportunities
+   - Business interruption or any other commercial damages
+
+9. TERMINATION
+   -----------
+   Any rights granted under this license (if any) terminate automatically if
+   you fail to comply with any of its terms. Upon termination, you must:
+
+   a) Cease all use of the Software
+   b) Destroy all copies of the Software in your possession
+   c) Confirm destruction in writing if requested by the author
+
+10. GOVERNING LAW
+    -------------
+    This license shall be governed by and construed in accordance with the
+    laws of Finland, without regard to its conflict of law provisions.
+
+    Any disputes arising from this license shall be resolved in the courts
+    of Finland.
+
+11. CONTACT INFORMATION
+    -------------------
+    For licensing inquiries, permissions, or questions:
+
+    Author:       Ali Amaan
+    Institution:  Aalto University School of Business
+    Programme:    International Design Business Management (IDBM)
+    Year:         2024-2025
+
+12. ACADEMIC ATTRIBUTION
+    --------------------
+    If referencing this work in academic publications, please use:
+
+    @mastersthesis{amaan2025graphrag,
+      author       = {Ali Amaan},
+      title        = {Enhancing Qualitative Organizational Analysis through 
+                      Integrated GraphRAG and Multi-Agent AI Systems},
+      school       = {Aalto University School of Business},
+      year         = {2025},
+      type         = {Master's Thesis},
+      address      = {Espoo, Finland},
+      month        = {December},
+      note         = {International Design Business Management (IDBM) Programme}
+    }
+
+================================================================================
+                              ACKNOWLEDGMENTS
+================================================================================
+
+This research is conducted at Aalto University School of Business as part of
+the International Design Business Management (IDBM) Master's programme. The
+author acknowledges the support of:
+
+- Department of Management Studies, Aalto University
+- Thesis supervisors and academic advisors
+- Open-source community contributors whose tools made this research possible
+
+================================================================================
+
+                        © 2024-2025 Ali Amaan
+                        All Rights Reserved
+
+================================================================================
+

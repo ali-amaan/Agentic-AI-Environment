@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage Workflow Patterns</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        h1 {
+            text-align: center;
+            color: #60a5fa;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 0 auto;
+            max-width: 1400px;
+        }
+    </style>
+</head>
+<body>
+    <h1>5-Stage Autonomy Framework Workflows</h1>
+    <div class="diagram-container">
+        <div class="mermaid">
+graph TB
+    subgraph "Stage 1: Reactive (Single LLM Call)"
+        S1Start[User Task] --> S1LLM[Single LLM Call<br/>Basic Analysis]
+        S1LLM --> S1Response[Direct Response]
+        S1Response --> S1End[Complete]
+        
+        S1Features["Features:<br/>- Single-shot response<br/>- No tool use<br/>- Fastest execution<br/>- No context retention"]
+    end
+    
+    subgraph "Stage 2: HIL Single Agent (Knowledge Graph)"
+        S2Start[User Task] --> S2LLM[LLM with Tools<br/>code_interpreter]
+        S2LLM --> S2Tools[Execute Tools]
+        S2Tools --> S2KG[Store in Knowledge Graph<br/>Graphiti MCP]
+        S2KG --> S2Neo4j[Neo4j Database<br/>Entities & Relations]
+        S2Neo4j --> S2Response[Response with Context]
+        S2Response --> S2End[Complete]
+        
+        S2Features["Features:<br/>- Tool-augmented<br/>- Knowledge graph memory<br/>- Context across sessions<br/>- Entity extraction"]
+    end
+    
+    subgraph "Stage 3: HIL Multi-Agent (Sequential Chain)"
+        S3Start[User Task] --> S3Manager[Manager Analysis]
+        S3Manager --> S3Human1{Human Approval<br/>Required?}
+        S3Human1 -->|Yes| S3Approval1[Wait for User]
+        S3Approval1 --> S3Agent1[First Specialist Agent]
+        S3Human1 -->|No| S3Agent1
+        S3Agent1 --> S3Human2{Approval?}
+        S3Human2 -->|Yes| S3Approval2[Wait for User]
+        S3Approval2 --> S3Agent2[Second Specialist Agent]
+        S3Human2 -->|No| S3Agent2
+        S3Agent2 --> S3Synthesize[Manager Synthesizes]
+        S3Synthesize --> S3Response[Final Response]
+        S3Response --> S3End[Complete]
+        
+        S3Features["Features:<br/>- Sequential specialists<br/>- Human approval gates<br/>- Transparent reasoning<br/>- Controlled delegation"]
+    end
+    
+    subgraph "Stage 4: Autonomous Multi-Agent (Parallel)"
+        S4Start[User Task] --> S4Manager[Manager Orchestration]
+        S4Manager --> S4Plan[Task Decomposition]
+        S4Plan --> S4Parallel[Parallel Agent Calls]
+        
+        S4Parallel --> S4Researcher[Researcher<br/>Web Search]
+        S4Parallel --> S4Analyst[Analyst<br/>Statistics]
+        S4Parallel --> S4Visualizer[Visualizer<br/>Charts]
+        S4Parallel --> S4Engineer[Engineer<br/>Code]
+        
+        S4Researcher --> S4Collect[Collect Results]
+        S4Analyst --> S4Collect
+        S4Visualizer --> S4Collect
+        S4Engineer --> S4Collect
+        
+        S4Collect --> S4Synthesize[Manager Synthesis]
+        S4Synthesize --> S4Response[Comprehensive Report]
+        S4Response --> S4End[Complete]
+        
+        S4Features["Features:<br/>- Fully autonomous<br/>- Parallel execution<br/>- No interruptions<br/>- Maximum efficiency<br/>- Team selection"]
+    end
+    
+    subgraph "Stage 5: HIL Multi-Agent Conversation (Max Turns)"
+        S5Start[User Task] --> S5Manager[Manager Analysis]
+        S5Manager --> S5Turn1[Conversation Turn 1]
+        S5Turn1 --> S5Human1{Human Input<br/>or Approval?}
+        S5Human1 -->|Yes| S5User1[User Response]
+        S5User1 --> S5Turn2[Turn 2]
+        S5Human1 -->|No| S5Turn2
+        S5Turn2 --> S5Agent1[Call Specialist]
+        S5Agent1 --> S5Turn3[Turn 3]
+        S5Turn3 --> S5MaxCheck{Max Turns<br/>Reached?}
+        S5MaxCheck -->|No| S5Continue[Continue Conversation]
+        S5Continue --> S5Human1
+        S5MaxCheck -->|Yes| S5Final[Force Completion]
+        S5Final --> S5Response[Final Response]
+        S5Response --> S5End[Complete]
+        
+        S5Features["Features:<br/>- Conversational flow<br/>- Human collaboration<br/>- Max turn limit (1-100)<br/>- Clarification support<br/>- Iterative refinement"]
+    end
+    
+    subgraph "Common Infrastructure"
+        Infrastructure["Shared Components:<br/>- StageContext (DI)<br/>- WebSocket messaging<br/>- Container management<br/>- File polling service<br/>- Telemetry & traces<br/>- Session persistence"]
+    end
+    
+    S1End -.-> Infrastructure
+    S2End -.-> Infrastructure
+    S3End -.-> Infrastructure
+    S4End -.-> Infrastructure
+    S5End -.-> Infrastructure
+    
+    style S1LLM fill:#3b82f6,stroke:#333,stroke-width:2px,color:#fff
+    style S2KG fill:#10b981,stroke:#333,stroke-width:2px,color:#fff
+    style S3Manager fill:#8b5cf6,stroke:#333,stroke-width:2px,color:#fff
+    style S4Manager fill:#f97316,stroke:#333,stroke-width:2px,color:#fff
+    style S5Manager fill:#ec4899,stroke:#333,stroke-width:2px,color:#fff
+    style Infrastructure fill:#64748b,stroke:#333,stroke-width:2px,color:#fff
+        </div>
+    </div>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
+

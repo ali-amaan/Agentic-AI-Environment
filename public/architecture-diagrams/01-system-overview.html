@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Architecture Overview</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        h1 {
+            text-align: center;
+            color: #60a5fa;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 0 auto;
+            max-width: 1400px;
+        }
+    </style>
+</head>
+<body>
+    <h1>System Architecture Overview</h1>
+    <div class="diagram-container">
+        <div class="mermaid">
+graph TB
+    subgraph "Client Layer"
+        Browser[Web Browser]
+        React[React Frontend<br/>TypeScript + Vite]
+    end
+    
+    subgraph "API Layer"
+        FastAPI[FastAPI Backend<br/>Python 3.11+]
+        WS[WebSocket Manager<br/>Real-time Communication]
+        REST[REST Endpoints<br/>Session & Data Management]
+    end
+    
+    subgraph "Core Services"
+        SessionStore[Session Store<br/>File-based Persistence]
+        DatasetStore[Dataset Store<br/>CSV/JSON Management]
+        StageRegistry[Stage Registry<br/>Dynamic Stage Loading]
+        ContainerKeepalive[Container Keepalive Service<br/>Maintain Active Sessions]
+        ContainerPolling[Container Polling Service<br/>File Generation Monitoring]
+    end
+    
+    subgraph "Stage Execution Engine"
+        Stage1[Stage 1: Reactive<br/>Single LLM Call]
+        Stage2[Stage 2: HIL Single<br/>Human-in-Loop Single Agent]
+        Stage3[Stage 3: HIL Multi<br/>Sequential Multi-Agent]
+        Stage4[Stage 4: Autonomous<br/>Parallel Multi-Agent]
+        Stage5[Stage 5: HIL Multi-Agent<br/>Conversational Multi-Agent]
+    end
+    
+    subgraph "Agent System"
+        Manager[Manager Agent<br/>Orchestration]
+        Specialists[Specialist Agents<br/>Researcher, Analyst, Visualizer<br/>Engineer, Writer, Critic<br/>Strategist, Domain Expert, etc.]
+        AgentPool[Agent Pool<br/>Configurable Team Selection]
+    end
+    
+    subgraph "External Services"
+        OpenAI[OpenAI API<br/>GPT-4/GPT-5]
+        CodeInterpreter[Code Interpreter<br/>Python Execution]
+        WebSearch[Web Search Tool]
+        ImageGen[Image Generation<br/>DALL-E 3]
+        Neo4j[Neo4j Database<br/>Knowledge Graph]
+        GraphitiMCP[Graphiti MCP Server<br/>Graph Memory]
+    end
+    
+    subgraph "Data Storage"
+        FileSystem[File System<br/>Sessions, Datasets, Outputs]
+        GeneratedFiles[Generated Files<br/>Charts, CSVs, PNGs]
+    end
+    
+    Browser --> React
+    React <-->|WebSocket| WS
+    React <-->|HTTP| REST
+    
+    WS --> FastAPI
+    REST --> FastAPI
+    
+    FastAPI --> SessionStore
+    FastAPI --> DatasetStore
+    FastAPI --> StageRegistry
+    FastAPI --> ContainerKeepalive
+    FastAPI --> ContainerPolling
+    
+    StageRegistry --> Stage1
+    StageRegistry --> Stage2
+    StageRegistry --> Stage3
+    StageRegistry --> Stage4
+    StageRegistry --> Stage5
+    
+    Stage4 --> Manager
+    Stage5 --> Manager
+    Manager --> Specialists
+    Specialists --> AgentPool
+    
+    Stage1 --> OpenAI
+    Stage2 --> OpenAI
+    Stage3 --> OpenAI
+    Stage4 --> OpenAI
+    Stage5 --> OpenAI
+    
+    Specialists --> CodeInterpreter
+    Specialists --> WebSearch
+    Specialists --> ImageGen
+    
+    Stage2 --> GraphitiMCP
+    GraphitiMCP --> Neo4j
+    
+    FastAPI --> Neo4j
+    
+    CodeInterpreter --> GeneratedFiles
+    ImageGen --> GeneratedFiles
+    
+    SessionStore --> FileSystem
+    DatasetStore --> FileSystem
+    ContainerPolling --> GeneratedFiles
+    GeneratedFiles --> FileSystem
+    
+    style React fill:#61dafb,stroke:#333,stroke-width:2px,color:#000
+    style FastAPI fill:#009688,stroke:#333,stroke-width:2px,color:#fff
+    style OpenAI fill:#10a37f,stroke:#333,stroke-width:2px,color:#fff
+    style Neo4j fill:#008cc1,stroke:#333,stroke-width:2px,color:#fff
+    style Manager fill:#3b82f6,stroke:#333,stroke-width:2px,color:#fff
+    style Specialists fill:#8b5cf6,stroke:#333,stroke-width:2px,color:#fff
+        </div>
+    </div>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
+

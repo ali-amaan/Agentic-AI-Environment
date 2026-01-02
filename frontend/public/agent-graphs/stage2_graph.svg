@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480" role="img" aria-label="Stage 2 Single Agent with Tools architecture diagram">
+  <defs>
+    <style>
+      .title { font: 700 18px ui-sans-serif, system-ui, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 12px ui-sans-serif, system-ui, sans-serif; fill: #475569; }
+      .label { font: 600 13px ui-sans-serif, system-ui, sans-serif; fill: #1e293b; }
+      .small { font: 500 11px ui-sans-serif, system-ui, sans-serif; fill: #475569; }
+      .micro { font: 500 9px ui-sans-serif, system-ui, sans-serif; fill: #64748b; }
+      .toolLabel { font: 600 9px ui-sans-serif, system-ui, sans-serif; fill: #166534; }
+
+      .frame { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.5; }
+      .userBox { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.5; }
+      .dataBox { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1.2; }
+      .graphBox { fill: #fae8ff; stroke: #a855f7; stroke-width: 1.2; }
+      .agent { fill: #fef9c3; stroke: #ca8a04; stroke-width: 2; }
+      .tool { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .outputBox { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+
+      .arrow { stroke: #64748b; stroke-width: 1.2; fill: none; marker-end: url(#arrowHead); }
+      .arrowDashed { stroke: #a1a1aa; stroke-width: 1; fill: none; stroke-dasharray: 4 3; marker-end: url(#arrowHeadLight); }
+    </style>
+    <marker id="arrowHead" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M 0 0 L 7 3.5 L 0 7 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowHeadLight" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+      <path d="M 0 0 L 5 2.5 L 0 5 z" fill="#a1a1aa"/>
+    </marker>
+  </defs>
+
+  <!-- Frame -->
+  <rect x="16" y="16" width="868" height="448" rx="16" class="frame"/>
+  <text x="40" y="48" class="title">Stage 2 — Single Agent with Tools</text>
+  <text x="40" y="68" class="subtitle">Autonomous analyst agent with Code Interpreter, Web Search, and optional Knowledge Graph. No human approval.</text>
+
+  <!-- User -->
+  <rect x="40" y="120" width="120" height="65" rx="10" class="userBox"/>
+  <text x="100" y="150" text-anchor="middle" class="label">User</text>
+  <text x="100" y="168" text-anchor="middle" class="micro">Query / task</text>
+
+  <!-- Dataset -->
+  <rect x="40" y="205" width="120" height="55" rx="8" class="dataBox"/>
+  <text x="100" y="232" text-anchor="middle" class="label">📁 Dataset</text>
+  <text x="100" y="250" text-anchor="middle" class="micro">Mounted files</text>
+
+  <!-- GraphDB -->
+  <rect x="40" y="280" width="120" height="55" rx="8" class="graphBox"/>
+  <text x="100" y="307" text-anchor="middle" class="label">🗄️ GraphDB</text>
+  <text x="100" y="325" text-anchor="middle" class="micro">Graphiti (optional)</text>
+
+  <!-- Agent -->
+  <rect x="220" y="120" width="180" height="130" rx="12" class="agent"/>
+  <text x="310" y="155" text-anchor="middle" class="label">📊 Analyst Agent</text>
+  <text x="310" y="178" text-anchor="middle" class="small">Autonomous analysis</text>
+  <text x="310" y="198" text-anchor="middle" class="small">Plans &amp; executes</text>
+  <text x="310" y="218" text-anchor="middle" class="small">Iterates until done</text>
+  <text x="310" y="240" text-anchor="middle" class="micro">Sheridan Level 5-6</text>
+
+  <!-- Tools -->
+  <rect x="480" y="100" width="120" height="50" rx="8" class="tool"/>
+  <text x="540" y="122" text-anchor="middle" class="label">💻 Code</text>
+  <text x="540" y="140" text-anchor="middle" class="toolLabel">Interpreter</text>
+
+  <rect x="480" y="165" width="120" height="50" rx="8" class="tool"/>
+  <text x="540" y="187" text-anchor="middle" class="label">🌐 Web</text>
+  <text x="540" y="205" text-anchor="middle" class="toolLabel">Search</text>
+
+  <rect x="480" y="230" width="120" height="50" rx="8" class="tool"/>
+  <text x="540" y="252" text-anchor="middle" class="label">🧠 Knowledge</text>
+  <text x="540" y="270" text-anchor="middle" class="toolLabel">Graph (Graphiti)</text>
+
+  <!-- Tool outputs -->
+  <rect x="660" y="100" width="100" height="50" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="710" y="122" text-anchor="middle" class="small">Charts</text>
+  <text x="710" y="138" text-anchor="middle" class="micro">Data files</text>
+
+  <rect x="660" y="165" width="100" height="50" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="710" y="187" text-anchor="middle" class="small">Citations</text>
+  <text x="710" y="203" text-anchor="middle" class="micro">Web results</text>
+
+  <rect x="660" y="230" width="100" height="50" rx="6" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1"/>
+  <text x="710" y="252" text-anchor="middle" class="small">Entities</text>
+  <text x="710" y="268" text-anchor="middle" class="micro">Relationships</text>
+
+  <!-- Output -->
+  <rect x="220" y="360" width="540" height="60" rx="10" class="outputBox"/>
+  <text x="490" y="388" text-anchor="middle" class="label">📤 Outputs</text>
+  <text x="490" y="406" text-anchor="middle" class="small">Analysis report + visualizations + data files + citations</text>
+
+  <!-- Legend -->
+  <rect x="40" y="360" width="140" height="100" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="110" y="382" text-anchor="middle" class="small" font-weight="600">Legend</text>
+  <rect x="52" y="395" width="14" height="10" rx="2" class="agent"/>
+  <text x="74" y="404" class="micro">Agent</text>
+  <rect x="52" y="413" width="14" height="10" rx="2" class="tool"/>
+  <text x="74" y="422" class="micro">Tool</text>
+  <line x1="52" y1="438" x2="66" y2="438" class="arrow"/>
+  <text x="74" y="442" class="micro">Data flow</text>
+
+  <!-- Arrows - all routed cleanly -->
+  
+  <!-- User → Agent -->
+  <path d="M 160 152 L 220 152" class="arrow"/>
+  
+  <!-- Dataset → Agent -->
+  <path d="M 160 232 L 190 232 L 190 190 L 220 190" class="arrow"/>
+  
+  <!-- GraphDB ↔ Agent (bidirectional shown as two arrows) -->
+  <path d="M 160 307 L 195 307 L 195 225 L 220 225" class="arrowDashed"/>
+  
+  <!-- Agent → Tools (staggered to avoid overlap) -->
+  <path d="M 400 150 L 440 150 L 440 125 L 480 125" class="arrow"/>
+  <path d="M 400 180 L 450 180 L 450 190 L 480 190" class="arrow"/>
+  <path d="M 400 210 L 460 210 L 460 255 L 480 255" class="arrow"/>
+  
+  <!-- Tools → Tool outputs -->
+  <path d="M 600 125 L 660 125" class="arrow"/>
+  <path d="M 600 190 L 660 190" class="arrow"/>
+  <path d="M 600 255 L 660 255" class="arrow"/>
+  
+  <!-- Agent → Output -->
+  <path d="M 310 250 L 310 360" class="arrow"/>
+  
+  <!-- Tool outputs → Output (routed below tools) -->
+  <path d="M 710 150 L 710 320 L 600 320 L 600 360" class="arrowDashed"/>
+
+</svg>

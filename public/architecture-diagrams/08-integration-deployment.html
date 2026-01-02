@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integration & Deployment Architecture</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        h1 {
+            text-align: center;
+            color: #60a5fa;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 0 auto;
+            max-width: 1400px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Integration & Deployment Architecture</h1>
+    <div class="diagram-container">
+        <div class="mermaid">
+graph TB
+    subgraph "Development Environment"
+        DevMachine[Developer Machine<br/>macOS Linux Windows]
+        VSCode[VS Code Cursor<br/>IDE]
+        Git[Git Version Control<br/>GitHub Repository]
+    end
+    
+    subgraph "Local Runtime"
+        FrontendDev[Frontend Dev Server<br/>npm run dev<br/>Port 5173]
+        BackendDev[Backend Dev Server<br/>uvicorn<br/>Port 8000]
+        EnvVars[.env Configuration<br/>API Keys & Settings]
+    end
+    
+    subgraph "External Services - OpenAI"
+        OpenAIAPI[OpenAI API<br/>api openai com]
+        ModelsEndpoint[v1 models<br/>Model Listing]
+        ResponsesEndpoint[v1 responses<br/>Multi-turn Conversations]
+        FilesEndpoint[v1 files<br/>Dataset Upload]
+        ImagesEndpoint[v1 images generations<br/>DALL-E 3]
+        ExecutionContainers[Execution Containers<br/>Ephemeral Python Runtime]
+    end
+    
+    subgraph "External Services - Neo4j"
+        Neo4jContainer[Neo4j Container<br/>Docker or Cloud]
+        BoltPort[Bolt Protocol<br/>Port 7687]
+        HTTPPort[Neo4j Browser<br/>Port 7474]
+        GraphData[Graph Database<br/>Nodes and Relationships]
+    end
+    
+    subgraph "Graphiti MCP Server"
+        MCPServer[MCP Server Process<br/>Port 4000]
+        MCPEndpoints[mcp Endpoints<br/>add_memory search etc]
+        GraphitiCore[Graphiti Core Library<br/>Entity Extraction]
+        EmbeddingModel[Embedding Model<br/>Voyage AI OpenAI]
+    end
+    
+    subgraph "Frontend Build"
+        ViteBuild[Vite Build<br/>npm run build]
+        DistFolder[dist folder<br/>Static Assets]
+        IndexHTML[index html<br/>Entry Point]
+        BundledJS[assets js<br/>Minified Bundle]
+        BundledCSS[assets css<br/>Styles]
+    end
+    
+    subgraph "Backend Deployment"
+        PythonRuntime[Python 3 11 Plus Runtime]
+        FastAPIApp[FastAPI Application]
+        UvicornProd[Uvicorn Production<br/>host 0 0 0 0]
+        StaticServing[Static File Serving<br/>Serve frontend dist]
+    end
+    
+    subgraph "File Storage"
+        SessionsDir[backend sessions<br/>Per-session Folders]
+        DatasetsDir[backend datasets<br/>Global Dataset Store]
+        GeneratedDir[Generated Files<br/>charts png data csv]
+        LogFiles[Logs<br/>telemetry json]
+    end
+    
+    subgraph "Configuration Management"
+        EnvExample[env example<br/>Template]
+        EnvLocal[env file<br/>Local Secrets]
+        ConfigPy[config py<br/>Settings Model]
+        Pydantic[Pydantic BaseSettings<br/>Validation]
+    end
+    
+    subgraph "Networking & Security"
+        CORS[CORS Middleware<br/>Cross-origin Requests]
+        WSProtocol[WebSocket Protocol<br/>Bidirectional Communication]
+        HTTPSOptional[HTTPS Optional<br/>TLS SSL]
+        APIKeyAuth[API Key Authentication<br/>OpenAI Bearer Token]
+    end
+    
+    DevMachine --> VSCode
+    VSCode --> Git
+    DevMachine --> FrontendDev
+    DevMachine --> BackendDev
+    
+    FrontendDev --> BackendDev
+    BackendDev --> EnvVars
+    
+    EnvExample --> EnvLocal
+    EnvLocal --> ConfigPy
+    ConfigPy --> Pydantic
+    
+    BackendDev --> OpenAIAPI
+    OpenAIAPI --> ModelsEndpoint
+    OpenAIAPI --> ResponsesEndpoint
+    OpenAIAPI --> FilesEndpoint
+    OpenAIAPI --> ImagesEndpoint
+    ResponsesEndpoint --> ExecutionContainers
+    
+    BackendDev --> Neo4jContainer
+    Neo4jContainer --> BoltPort
+    Neo4jContainer --> HTTPPort
+    BoltPort --> GraphData
+    
+    BackendDev --> MCPServer
+    MCPServer --> MCPEndpoints
+    MCPEndpoints --> GraphitiCore
+    GraphitiCore --> EmbeddingModel
+    GraphitiCore --> Neo4jContainer
+    
+    BackendDev --> SessionsDir
+    BackendDev --> DatasetsDir
+    ExecutionContainers --> GeneratedDir
+    BackendDev --> LogFiles
+    
+    BackendDev --> CORS
+    BackendDev --> WSProtocol
+    
+    FrontendDev --> ViteBuild
+    ViteBuild --> DistFolder
+    DistFolder --> IndexHTML
+    DistFolder --> BundledJS
+    DistFolder --> BundledCSS
+    
+    PythonRuntime --> FastAPIApp
+    FastAPIApp --> UvicornProd
+    UvicornProd --> StaticServing
+    StaticServing --> DistFolder
+    
+    FastAPIApp --> CORS
+    FastAPIApp --> APIKeyAuth
+    UvicornProd --> HTTPSOptional
+    
+    style OpenAIAPI fill:#10a37f,stroke:#333,stroke-width:3px,color:#fff
+    style Neo4jContainer fill:#008cc1,stroke:#333,stroke-width:3px,color:#fff
+    style MCPServer fill:#8b5cf6,stroke:#333,stroke-width:3px,color:#fff
+    style FastAPIApp fill:#009688,stroke:#333,stroke-width:3px,color:#fff
+    style ViteBuild fill:#646cff,stroke:#333,stroke-width:3px,color:#fff
+        </div>
+    </div>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
+

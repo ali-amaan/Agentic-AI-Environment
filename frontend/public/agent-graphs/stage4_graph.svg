@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="Stage 4 Autonomous Multi-Agent System architecture diagram">
+  <defs>
+    <style>
+      .title { font: 700 18px ui-sans-serif, system-ui, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 12px ui-sans-serif, system-ui, sans-serif; fill: #475569; }
+      .label { font: 600 12px ui-sans-serif, system-ui, sans-serif; fill: #1e293b; }
+      .small { font: 500 11px ui-sans-serif, system-ui, sans-serif; fill: #475569; }
+      .micro { font: 500 9px ui-sans-serif, system-ui, sans-serif; fill: #64748b; }
+      .toolLabel { font: 600 8px ui-sans-serif, system-ui, sans-serif; fill: #166534; }
+
+      .frame { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.5; }
+      .userBox { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.5; }
+      .dataBox { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1.2; }
+      .graphBox { fill: #fae8ff; stroke: #a855f7; stroke-width: 1.2; }
+      .manager { fill: #fef3c7; stroke: #d97706; stroke-width: 2; }
+      .agent { fill: #fef9c3; stroke: #ca8a04; stroke-width: 1.5; }
+      .tool { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.2; }
+      .outputBox { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+
+      .arrow { stroke: #64748b; stroke-width: 1.1; fill: none; marker-end: url(#arrowHead); }
+      .arrowDashed { stroke: #a1a1aa; stroke-width: 0.9; fill: none; stroke-dasharray: 4 3; marker-end: url(#arrowHeadLight); }
+    </style>
+    <marker id="arrowHead" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M 0 0 L 7 3.5 L 0 7 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowHeadLight" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+      <path d="M 0 0 L 5 2.5 L 0 5 z" fill="#a1a1aa"/>
+    </marker>
+  </defs>
+
+  <!-- Frame -->
+  <rect x="16" y="16" width="1168" height="718" rx="16" class="frame"/>
+  <text x="40" y="48" class="title">Stage 4 — Autonomous Multi-Agent System</text>
+  <text x="40" y="68" class="subtitle">Manager orchestrates specialists (agents-as-tools) with parallel delegation. No human checkpoints.</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- LEFT: User + Data Sources -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  
+  <rect x="40" y="130" width="120" height="60" rx="10" class="userBox"/>
+  <text x="100" y="158" text-anchor="middle" class="label">User</text>
+  <text x="100" y="175" text-anchor="middle" class="micro">Goal / task</text>
+
+  <rect x="40" y="210" width="120" height="50" rx="8" class="dataBox"/>
+  <text x="100" y="235" text-anchor="middle" class="label">📁 Dataset</text>
+  <text x="100" y="250" text-anchor="middle" class="micro">Mounted files</text>
+
+  <rect x="40" y="280" width="120" height="50" rx="8" class="graphBox"/>
+  <text x="100" y="305" text-anchor="middle" class="label">🗄️ GraphDB</text>
+  <text x="100" y="320" text-anchor="middle" class="micro">Graphiti/Neo4j</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- CENTER: Manager Agent -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  
+  <rect x="200" y="130" width="160" height="120" rx="12" class="manager"/>
+  <text x="280" y="165" text-anchor="middle" class="label">👔 Manager Agent</text>
+  <text x="280" y="185" text-anchor="middle" class="small">Plans &amp; decomposes</text>
+  <text x="280" y="202" text-anchor="middle" class="small">Delegates to specialists</text>
+  <text x="280" y="219" text-anchor="middle" class="small">Owns chat stream</text>
+  <text x="280" y="240" text-anchor="middle" class="micro">agents-as-tools</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- AGENTS GRID - 2 columns, 5 rows -->
+  <!-- Column 1: x=420-580 (width=160) -->
+  <!-- Column 2: x=620-780 (width=160) -->
+  <!-- Tools: Column 1 at x=590, Column 2 at x=790 -->
+  <!-- Row heights: 56px each, gap: 14px, starting y=95 -->
+  <!-- Row 1: y=95-151, Row 2: y=165-221, Row 3: y=235-291, Row 4: y=305-361, Row 5: y=375-431 -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+
+  <!-- Row 1: y=95 -->
+  <rect x="420" y="95" width="160" height="56" rx="8" class="agent"/>
+  <text x="500" y="120" text-anchor="middle" class="label">🔍 Researcher</text>
+  <text x="500" y="138" text-anchor="middle" class="micro">Web research</text>
+  <rect x="590" y="107" width="38" height="32" rx="5" class="tool"/>
+  <text x="609" y="128" text-anchor="middle" class="toolLabel">Web</text>
+
+  <rect x="680" y="95" width="160" height="56" rx="8" class="agent"/>
+  <text x="760" y="120" text-anchor="middle" class="label">🎯 Strategist</text>
+  <text x="760" y="138" text-anchor="middle" class="micro">Business strategy</text>
+  <rect x="850" y="107" width="38" height="32" rx="5" class="tool"/>
+  <text x="869" y="128" text-anchor="middle" class="toolLabel">Web</text>
+
+  <!-- Row 2: y=165 -->
+  <rect x="420" y="165" width="160" height="56" rx="8" class="agent"/>
+  <text x="500" y="190" text-anchor="middle" class="label">📊 Data Analyst</text>
+  <text x="500" y="208" text-anchor="middle" class="micro">Stats &amp; analysis</text>
+  <rect x="590" y="177" width="38" height="32" rx="5" class="tool"/>
+  <text x="609" y="198" text-anchor="middle" class="toolLabel">Code</text>
+
+  <rect x="680" y="165" width="160" height="56" rx="8" class="agent"/>
+  <text x="760" y="190" text-anchor="middle" class="label">💻 Engineer</text>
+  <text x="760" y="208" text-anchor="middle" class="micro">Code &amp; pipelines</text>
+  <rect x="850" y="177" width="38" height="32" rx="5" class="tool"/>
+  <text x="869" y="198" text-anchor="middle" class="toolLabel">Code</text>
+
+  <!-- Row 3: y=235 -->
+  <rect x="420" y="235" width="160" height="56" rx="8" class="agent"/>
+  <text x="500" y="260" text-anchor="middle" class="label">📈 Visualizer</text>
+  <text x="500" y="278" text-anchor="middle" class="micro">Charts &amp; graphics</text>
+  <rect x="590" y="240" width="38" height="22" rx="4" class="tool"/>
+  <text x="609" y="256" text-anchor="middle" class="toolLabel">Code</text>
+  <rect x="590" y="266" width="38" height="22" rx="4" class="tool"/>
+  <text x="609" y="282" text-anchor="middle" class="toolLabel">Image</text>
+
+  <rect x="680" y="235" width="160" height="56" rx="8" class="agent"/>
+  <text x="760" y="260" text-anchor="middle" class="label">🎨 Graphic Artist</text>
+  <text x="760" y="278" text-anchor="middle" class="micro">AI illustrations</text>
+  <rect x="850" y="250" width="38" height="28" rx="5" class="tool"/>
+  <text x="869" y="269" text-anchor="middle" class="toolLabel">Image</text>
+
+  <!-- Row 4: y=305 -->
+  <rect x="420" y="305" width="160" height="56" rx="8" class="agent"/>
+  <text x="500" y="330" text-anchor="middle" class="label">✍️ Writer</text>
+  <text x="500" y="348" text-anchor="middle" class="micro">Reports &amp; docs</text>
+  <text x="609" y="338" text-anchor="middle" class="micro" fill="#a1a1aa">—</text>
+
+  <rect x="680" y="305" width="160" height="56" rx="8" class="agent"/>
+  <text x="760" y="330" text-anchor="middle" class="label">🔎 Critic</text>
+  <text x="760" y="348" text-anchor="middle" class="micro">Quality review</text>
+  <text x="869" y="338" text-anchor="middle" class="micro" fill="#a1a1aa">—</text>
+
+  <!-- Row 5: y=375 -->
+  <rect x="420" y="375" width="160" height="56" rx="8" class="agent"/>
+  <text x="500" y="400" text-anchor="middle" class="label">🎓 Domain Expert</text>
+  <text x="500" y="418" text-anchor="middle" class="micro">Subject expertise</text>
+  <rect x="590" y="380" width="38" height="22" rx="4" class="tool"/>
+  <text x="609" y="396" text-anchor="middle" class="toolLabel">Web</text>
+  <rect x="590" y="406" width="38" height="22" rx="4" class="tool"/>
+  <text x="609" y="422" text-anchor="middle" class="toolLabel">File</text>
+
+  <rect x="680" y="375" width="160" height="56" rx="8" class="agent"/>
+  <text x="760" y="400" text-anchor="middle" class="label">🤝 Assistant</text>
+  <text x="760" y="418" text-anchor="middle" class="micro">General support</text>
+  <rect x="850" y="380" width="38" height="22" rx="4" class="tool"/>
+  <text x="869" y="396" text-anchor="middle" class="toolLabel">Web</text>
+  <rect x="850" y="406" width="38" height="22" rx="4" class="tool"/>
+  <text x="869" y="422" text-anchor="middle" class="toolLabel">Code</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- OUTPUTS -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  
+  <rect x="200" y="480" width="700" height="60" rx="10" class="outputBox"/>
+  <text x="550" y="507" text-anchor="middle" class="label">📤 Outputs</text>
+  <text x="550" y="525" text-anchor="middle" class="small">Synthesized report + files (charts, images, data) + web citations + logs</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- LEGEND -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  
+  <rect x="40" y="560" width="150" height="145" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="115" y="582" text-anchor="middle" class="small" font-weight="600">Legend</text>
+  <rect x="52" y="595" width="16" height="11" rx="2" class="agent"/>
+  <text x="76" y="604" class="micro">Agent</text>
+  <rect x="52" y="614" width="16" height="11" rx="2" class="tool"/>
+  <text x="76" y="623" class="micro">Tool</text>
+  <rect x="52" y="633" width="16" height="11" rx="2" class="dataBox"/>
+  <text x="76" y="642" class="micro">Data Store</text>
+  <line x1="52" y1="658" x2="68" y2="658" class="arrow"/>
+  <text x="76" y="662" class="micro">Delegation</text>
+  <line x1="52" y1="678" x2="68" y2="678" class="arrowDashed"/>
+  <text x="76" y="682" class="micro">Returns</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- ARROWS - Properly routed through GAPS, never crossing boxes -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+
+  <!-- User → Manager -->
+  <path d="M 160 160 L 200 160" class="arrow"/>
+
+  <!-- Dataset → Manager -->
+  <path d="M 160 235 L 180 235 L 180 200 L 200 200" class="arrow"/>
+
+  <!-- GraphDB → Manager (dashed) -->
+  <path d="M 160 305 L 185 305 L 185 230 L 200 230" class="arrowDashed"/>
+
+  <!-- Manager → Outputs -->
+  <path d="M 280 250 L 280 480" class="arrow"/>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- Manager → Column 1 Agents (direct horizontal at each row's center) -->
+  <!-- These go straight right from Manager to Column 1 agents -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+
+  <!-- To Researcher (Row 1, y=123) -->
+  <path d="M 360 150 L 390 150 L 390 123 L 420 123" class="arrow"/>
+  
+  <!-- To Data Analyst (Row 2, y=193) -->
+  <path d="M 360 170 L 395 170 L 395 193 L 420 193" class="arrow"/>
+  
+  <!-- To Visualizer (Row 3, y=263) -->
+  <path d="M 360 190 L 400 190 L 400 263 L 420 263" class="arrow"/>
+  
+  <!-- To Writer (Row 4, y=333) -->
+  <path d="M 360 210 L 405 210 L 405 333 L 420 333" class="arrow"/>
+  
+  <!-- To Domain Expert (Row 5, y=403) -->
+  <path d="M 360 230 L 410 230 L 410 403 L 420 403" class="arrow"/>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- Manager → Column 2 Agents -->
+  <!-- Route through ROW GAPS to avoid crossing Column 1 agents -->
+  <!-- Gap above Row 1: y=88 -->
+  <!-- Gap between Rows: y=158, y=228, y=298, y=368 -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+
+  <!-- To Strategist: Route ABOVE Row 1 (y=88) -->
+  <path d="M 360 145 L 385 145 L 385 88 L 760 88 L 760 95" class="arrow"/>
+  
+  <!-- To Engineer: Route through gap at y=158 (between Row 1 & 2) -->
+  <path d="M 360 165 L 388 165 L 388 158 L 760 158 L 760 165" class="arrow"/>
+  
+  <!-- To Graphic Artist: Route through gap at y=228 (between Row 2 & 3) -->
+  <path d="M 360 185 L 392 185 L 392 228 L 760 228 L 760 235" class="arrow"/>
+  
+  <!-- To Critic: Route through gap at y=298 (between Row 3 & 4) -->
+  <path d="M 360 205 L 397 205 L 397 298 L 760 298 L 760 305" class="arrow"/>
+  
+  <!-- To Assistant: Route through gap at y=368 (between Row 4 & 5) -->
+  <path d="M 360 225 L 402 225 L 402 368 L 760 368 L 760 375" class="arrow"/>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- Returns: A couple of dashed arrows back to Manager -->
+  <!-- Route through gaps, not crossing agents -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+
+  <!-- From Researcher back (above Row 1) -->
+  <path d="M 420 110 L 382 110 L 382 88 L 370 88 L 370 140 L 360 140" class="arrowDashed"/>
+  
+  <!-- From Data Analyst back (through gap y=158) -->
+  <path d="M 420 180 L 378 180 L 378 158 L 368 158 L 368 175 L 360 175" class="arrowDashed"/>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- Agent → Tool arrows (short, horizontal) -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+
+  <path d="M 580 123 L 590 123" class="arrow"/>
+  <path d="M 840 123 L 850 123" class="arrow"/>
+  <path d="M 580 193 L 590 193" class="arrow"/>
+  <path d="M 840 193 L 850 193" class="arrow"/>
+  <path d="M 580 255 L 590 251" class="arrow"/>
+  <path d="M 580 270 L 590 277" class="arrow"/>
+  <path d="M 840 264 L 850 264" class="arrow"/>
+  <path d="M 580 395 L 590 391" class="arrow"/>
+  <path d="M 580 410 L 590 417" class="arrow"/>
+  <path d="M 840 395 L 850 391" class="arrow"/>
+  <path d="M 840 410 L 850 417" class="arrow"/>
+
+  <!-- Labels -->
+  <text x="385" y="80" class="micro" fill="#64748b">parallel delegation</text>
+  <text x="365" y="128" class="micro" fill="#a1a1aa">returns</text>
+
+</svg>

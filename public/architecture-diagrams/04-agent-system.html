@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent System Architecture</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        h1 {
+            text-align: center;
+            color: #60a5fa;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 0 auto;
+            max-width: 1400px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Multi-Agent System Architecture (Stages 4 & 5)</h1>
+    <div class="diagram-container">
+        <div class="mermaid">
+graph TB
+    subgraph "User Interface"
+        User[User<br/>Analysis Request]
+        TeamSelection[Team Selection UI<br/>Choose Specialists]
+    end
+    
+    subgraph "Agent Pool Registry"
+        Pool[Agent Pool<br/>10 Specialist Definitions]
+        Manager[Manager 👔<br/>Orchestrator]
+        Researcher[Researcher 🔍<br/>Web Search]
+        Analyst[Data Analyst 📊<br/>Statistics & Python]
+        Visualizer[Visualizer 📈<br/>Charts & AI Images]
+        GraphicArtist[Graphic Artist 🎨<br/>Concept Illustrations]
+        Engineer[Engineer 💻<br/>Code & Algorithms]
+        Writer[Writer ✍️<br/>Documentation]
+        Critic[Critic 🔎<br/>Quality Review]
+        Strategist[Strategist 🎯<br/>Business Strategy]
+        DomainExpert[Domain Expert 🎓<br/>Subject Matter]
+        Assistant[Assistant 🤝<br/>General Tasks]
+    end
+    
+    subgraph "Manager Agent Core"
+        ManagerLogic[Manager Logic<br/>Orchestration Instructions]
+        TaskDecomposition[Task Decomposition<br/>Break Down Request]
+        PlanningEngine[Planning Engine<br/>Sequence vs Parallel]
+        DelegationSystem[Delegation System<br/>Agent-as-Tool Calls]
+        SynthesisEngine[Synthesis Engine<br/>Combine Results]
+    end
+    
+    subgraph "Specialist Agents"
+        SpecialistInstructions[Role-specific Instructions<br/>Personality + Capabilities]
+        ToolMapping[Tool Assignments<br/>code_interpreter, web_search<br/>image_generation, file_search]
+        SpecialistExecution[Execution Logic<br/>Focused Task Completion]
+    end
+    
+    subgraph "OpenAI Responses API Integration"
+        ConversationThread[Conversation Thread<br/>Multi-turn Context]
+        AgentInvocation[Agent Invocation<br/>Manager calls Specialists]
+        ToolExecution[Tool Execution<br/>Python, Web, Images]
+        ResponseStreaming[Response Streaming<br/>Real-time Updates]
+        ContainerManagement[Container Management<br/>Code Execution Environment]
+    end
+    
+    subgraph "Stage-Specific Workflows"
+        Stage4[Stage 4: Autonomous<br/>No Human Interruption<br/>Parallel Specialists]
+        Stage5[Stage 5: HIL Multi-Agent<br/>Human Approvals<br/>Conversational Turns]
+        ApprovalGates[Approval Gates<br/>Human Review Points]
+        MaxTurns[Max Turns Control<br/>Conversation Limit]
+    end
+    
+    subgraph "Output Generation"
+        MarkdownResponse[Markdown Response<br/>Structured Final Report]
+        GeneratedFiles[Generated Files<br/>Charts, CSVs, Images]
+        AgentLogs[Agent Activity Logs<br/>Transparency Trail]
+        Telemetry[Telemetry Traces<br/>LLM API Metadata]
+    end
+    
+    User --> TeamSelection
+    TeamSelection --> Pool
+    
+    Pool --> Manager
+    Pool --> Researcher
+    Pool --> Analyst
+    Pool --> Visualizer
+    Pool --> GraphicArtist
+    Pool --> Engineer
+    Pool --> Writer
+    Pool --> Critic
+    Pool --> Strategist
+    Pool --> DomainExpert
+    Pool --> Assistant
+    
+    Manager --> ManagerLogic
+    ManagerLogic --> TaskDecomposition
+    TaskDecomposition --> PlanningEngine
+    PlanningEngine --> DelegationSystem
+    DelegationSystem --> SynthesisEngine
+    
+    Researcher --> SpecialistInstructions
+    Analyst --> SpecialistInstructions
+    Visualizer --> SpecialistInstructions
+    GraphicArtist --> SpecialistInstructions
+    Engineer --> SpecialistInstructions
+    Writer --> SpecialistInstructions
+    Critic --> SpecialistInstructions
+    Strategist --> SpecialistInstructions
+    DomainExpert --> SpecialistInstructions
+    Assistant --> SpecialistInstructions
+    
+    SpecialistInstructions --> ToolMapping
+    ToolMapping --> SpecialistExecution
+    
+    DelegationSystem --> ConversationThread
+    ConversationThread --> AgentInvocation
+    AgentInvocation --> SpecialistExecution
+    SpecialistExecution --> ToolExecution
+    ToolExecution --> ResponseStreaming
+    ResponseStreaming --> ContainerManagement
+    
+    ContainerManagement --> GeneratedFiles
+    
+    User --> Stage4
+    User --> Stage5
+    
+    Stage4 --> ManagerLogic
+    Stage5 --> ManagerLogic
+    Stage5 --> ApprovalGates
+    Stage5 --> MaxTurns
+    
+    ApprovalGates --> User
+    
+    SynthesisEngine --> MarkdownResponse
+    AgentInvocation --> AgentLogs
+    ConversationThread --> Telemetry
+    
+    MarkdownResponse --> User
+    GeneratedFiles --> User
+    AgentLogs --> User
+    Telemetry --> User
+    
+    style Manager fill:#3b82f6,stroke:#333,stroke-width:3px,color:#fff
+    style ManagerLogic fill:#60a5fa,stroke:#333,stroke-width:2px,color:#fff
+    style SpecialistInstructions fill:#8b5cf6,stroke:#333,stroke-width:2px,color:#fff
+    style ConversationThread fill:#10a37f,stroke:#333,stroke-width:2px,color:#fff
+    style Stage4 fill:#f97316,stroke:#333,stroke-width:2px,color:#fff
+    style Stage5 fill:#ec4899,stroke:#333,stroke-width:2px,color:#fff
+        </div>
+    </div>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Flow Architecture</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        h1 {
+            text-align: center;
+            color: #60a5fa;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 0 auto;
+            max-width: 1400px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Data Flow Through the System</h1>
+    <div class="diagram-container">
+        <div class="mermaid">
+sequenceDiagram
+    participant U as User Browser
+    participant F as Frontend React
+    participant W as WebSocket Manager
+    participant B as FastAPI Backend
+    participant S as Stage Executor
+    participant A as Agent System
+    participant O as OpenAI API
+    participant C as Code Interpreter
+    participant N as Neo4j DB
+    participant G as Graphiti MCP
+    participant FS as File System
+    
+    Note over U,FS: 1. Session Initialization
+    U->>F: Navigate to /data
+    F->>B: POST /session/new
+    B->>FS: Create session directory
+    B-->>F: session_id
+    F-->>U: Session ready
+    
+    Note over U,FS: 2. Dataset Upload
+    U->>F: Upload CSV/JSON
+    F->>B: POST /datasets
+    B->>FS: Save dataset file
+    B->>O: Upload to OpenAI Files API
+    O-->>B: openai_file_id
+    B->>FS: Save file_id mapping
+    B-->>F: Dataset metadata
+    F-->>U: Dataset preview
+    
+    Note over U,FS: 3. WebSocket Connection
+    F->>W: Connect WS /ws/{session_id}
+    W->>B: Accept connection
+    B-->>W: Connection established
+    W-->>F: System connected message
+    
+    Note over U,FS: 4. Stage Execution Request
+    U->>F: Select stage + enter task
+    F->>W: {type: "start_stage", stage, task}
+    W->>B: Dispatch to stage handler
+    B->>S: Create stage instance
+    B->>FS: Load dataset & session data
+    
+    Note over U,FS: 5. LLM Interaction
+    S->>O: Create conversation thread
+    O-->>S: thread_id
+    S->>O: Add user message + dataset
+    O->>O: LLM reasoning
+    O-->>S: Response with tool calls
+    
+    Note over U,FS: 6. Tool Execution (Code Interpreter)
+    S->>O: Execute tool (code_interpreter)
+    O->>C: Run Python code
+    C->>C: Execute analysis
+    C->>C: Generate chart.png
+    C-->>O: Execution result + file_id
+    O-->>S: Tool result
+    S->>O: Download file via file_id
+    O-->>S: File bytes
+    S->>FS: Save generated file
+    S->>W: Broadcast file_generated event
+    W-->>F: Update UI with file
+    
+    Note over U,FS: 7. Knowledge Graph (Stage 2)
+    S->>G: Add episodic memory
+    G->>N: Create/update nodes & edges
+    N-->>G: Graph updated
+    G-->>S: Entities extracted
+    S->>W: Broadcast agent_log
+    W-->>F: Show graph activity
+    
+    Note over U,FS: 8. Multi-Agent Orchestration (Stage 4/5)
+    S->>A: Manager receives task
+    A->>A: Decompose into subtasks
+    A->>O: Call specialist agents (parallel)
+    
+    par Parallel Specialist Execution
+        O->>C: Researcher: web_search
+        C-->>O: Search results
+    and
+        O->>C: Analyst: code_interpreter
+        C-->>O: Statistical results
+    and
+        O->>C: Visualizer: generate chart
+        C-->>O: Chart file_id
+    end
+    
+    O-->>A: All specialist results
+    A->>A: Synthesize results
+    A->>O: Manager final response
+    O-->>S: Markdown report
+    
+    Note over U,FS: 9. Human-in-Loop Approval (Stage 5)
+    S->>W: Request approval
+    W-->>F: Show ApprovalCard
+    F-->>U: User reviews proposal
+    U->>F: Approve/reject + instructions
+    F->>W: {type: "approval_response"}
+    W->>S: Approval resolved
+    S->>O: Continue with next action
+    
+    Note over U,FS: 10. Stage Completion
+    S->>FS: Save final report
+    S->>W: {type: "stage_complete"}
+    W-->>F: Show completion
+    F->>B: GET /session/{id}/suggested_tasks
+    B->>O: Generate follow-up suggestions
+    O-->>B: Suggested tasks
+    B-->>F: Display suggestions
+    F-->>U: Stage complete + next steps
+    
+    Note over U,FS: 11. File Download
+    U->>F: Click download file
+    F->>B: GET /session/{id}/files/{file_id}/download
+    B->>FS: Read file
+    FS-->>B: File bytes
+    B-->>F: File response
+    F-->>U: Browser download
+    
+    Note over U,FS: 12. Knowledge Graph Visualization
+    U->>F: Open KG modal
+    F->>B: GET /api/graph/data
+    B->>N: MATCH (n)-[r]->(m) LIMIT 150
+    N-->>B: Nodes + relationships
+    B-->>F: Graph JSON
+    F->>F: Render with Neo4j NVL
+    F-->>U: Interactive graph
+        </div>
+    </div>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            sequence: {
+                useMaxWidth: true,
+                wrap: true,
+                height: 60
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Architecture</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        h1 {
+            text-align: center;
+            color: #60a5fa;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 0 auto;
+            max-width: 1400px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Frontend Architecture - Component Hierarchy</h1>
+    <div class="diagram-container">
+        <div class="mermaid">
+graph TB
+    subgraph "Application Root"
+        App[App.tsx<br/>React Router]
+    end
+    
+    subgraph "Pages Layer"
+        Welcome[Welcome Page<br/>Landing & Onboarding]
+        DataInput[DataInput Page<br/>Dataset Upload]
+        Analysis[Analysis Page<br/>Main Workspace]
+        Design[Design Page<br/>System Documentation]
+    end
+    
+    subgraph "Layout Components"
+        Header[Header<br/>Navigation & Branding]
+        FloatingDock[FloatingDock<br/>Quick Navigation]
+        AgentLogPanel[AgentLogPanel<br/>Activity Timeline]
+    end
+    
+    subgraph "Chat Interface"
+        ChatInterface[ChatInterface<br/>Main Chat Container]
+        MessageBubble[MessageBubble<br/>User/Agent Messages]
+        ThinkingIndicator[ThinkingIndicator<br/>Agent Processing State]
+        AgentWorkThread[AgentWorkThread<br/>Detailed Agent Actions]
+        MarkdownRenderer[MarkdownRenderer<br/>Rich Text Display]
+    end
+    
+    subgraph "Interactive Cards"
+        ApprovalCard[ApprovalCard<br/>Human Approval UI]
+        HandoffCard[HandoffCard<br/>Agent Transitions]
+        SuggestedTasks[SuggestedTasks<br/>AI-powered Suggestions]
+    end
+    
+    subgraph "Stage System"
+        StageSelector[StageSelector<br/>5-Stage Grid]
+        StageCard[StageCard<br/>Individual Stage Info]
+        StageInfoModal[StageInfoModal<br/>Detailed Stage Docs]
+        StageTransition[StageTransition<br/>Visual Transitions]
+    end
+    
+    subgraph "Data Management"
+        DatasetUploader[DatasetUploader<br/>File Upload & Preview]
+        DataPreview[DataPreview<br/>Table View]
+        DatasetCard[DatasetCard<br/>Dataset Listing]
+        MountDatasetModal[MountDatasetModal<br/>Select Dataset for Session]
+    end
+    
+    subgraph "Team Management"
+        TeamAvatars[TeamAvatars<br/>Agent Display]
+        TeamModal[TeamModal<br/>Agent Selection]
+    end
+    
+    subgraph "Knowledge Graph"
+        KnowledgeGraphModal[KnowledgeGraphModal<br/>Graph Container]
+        KnowledgeGraphVisualizer[KnowledgeGraphVisualizer<br/>Neo4j Visualization]
+    end
+    
+    subgraph "File Management"
+        FilesButton[FilesButton<br/>Generated Files Count]
+        FilesModal[FilesModal<br/>File Browser]
+        FilePreviewModal[FilePreviewModal<br/>Image/CSV Preview]
+        ExportButton[ExportButton<br/>Markdown Export]
+    end
+    
+    subgraph "Modals & Overlays"
+        TelemetryModal[TelemetryModal<br/>Trace Viewer]
+        DatasetPreviewModal[DatasetPreviewModal<br/>Dataset Inspector]
+    end
+    
+    subgraph "State Management"
+        WebSocketHook[useWebSocket Hook<br/>Connection Management]
+        SessionStore[Session State<br/>Zustand Store]
+        MessageStore[Message History<br/>Local State]
+    end
+    
+    subgraph "Utilities"
+        APIClient[API Client<br/>HTTP Requests]
+        MarkdownParser[Markdown Parser<br/>react-markdown]
+        SyntaxHighlighter[Syntax Highlighter<br/>Code Blocks]
+    end
+    
+    App --> Welcome
+    App --> DataInput
+    App --> Analysis
+    App --> Design
+    
+    Analysis --> Header
+    Analysis --> FloatingDock
+    Analysis --> ChatInterface
+    Analysis --> AgentLogPanel
+    Analysis --> StageSelector
+    
+    ChatInterface --> MessageBubble
+    ChatInterface --> ThinkingIndicator
+    ChatInterface --> ApprovalCard
+    ChatInterface --> HandoffCard
+    ChatInterface --> SuggestedTasks
+    ChatInterface --> AgentWorkThread
+    
+    MessageBubble --> MarkdownRenderer
+    MarkdownRenderer --> SyntaxHighlighter
+    
+    StageSelector --> StageCard
+    StageCard --> StageInfoModal
+    StageSelector --> StageTransition
+    
+    DataInput --> DatasetUploader
+    DatasetUploader --> DataPreview
+    DataInput --> DatasetCard
+    DatasetCard --> MountDatasetModal
+    
+    Analysis --> TeamAvatars
+    TeamAvatars --> TeamModal
+    
+    Analysis --> KnowledgeGraphModal
+    KnowledgeGraphModal --> KnowledgeGraphVisualizer
+    
+    Analysis --> FilesButton
+    FilesButton --> FilesModal
+    FilesModal --> FilePreviewModal
+    
+    Analysis --> ExportButton
+    Analysis --> TelemetryModal
+    
+    ChatInterface --> WebSocketHook
+    WebSocketHook --> SessionStore
+    ChatInterface --> MessageStore
+    
+    DatasetUploader --> APIClient
+    TeamModal --> APIClient
+    KnowledgeGraphVisualizer --> APIClient
+    
+    style App fill:#61dafb,stroke:#333,stroke-width:3px,color:#000
+    style ChatInterface fill:#3b82f6,stroke:#333,stroke-width:2px,color:#fff
+    style StageSelector fill:#8b5cf6,stroke:#333,stroke-width:2px,color:#fff
+    style WebSocketHook fill:#f97316,stroke:#333,stroke-width:2px,color:#fff
+    style KnowledgeGraphVisualizer fill:#008cc1,stroke:#333,stroke-width:2px,color:#fff
+        </div>
+    </div>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
+

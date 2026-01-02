@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Architecture</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        h1 {
+            text-align: center;
+            color: #60a5fa;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 0 auto;
+            max-width: 1400px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Backend Architecture - Detailed View</h1>
+    <div class="diagram-container">
+        <div class="mermaid">
+graph TB
+    subgraph "API Routes Layer"
+        HealthCheck["/health<br/>Health Check"]
+        SessionAPI["/session<br/>Session Management"]
+        DatasetAPI["/datasets<br/>Dataset CRUD"]
+        GraphAPI["/api/graph<br/>Knowledge Graph"]
+        AgentAPI["/api/agents<br/>Agent Pool"]
+        WSEndpoint["/ws/session_id<br/>WebSocket Connection"]
+    end
+    
+    subgraph "WebSocket Layer"
+        WSManager[WebSocket Manager<br/>Connection Pool]
+        WSHandler[Message Handler<br/>Dispatch Logic]
+        ApprovalSystem[Approval System<br/>Human-in-Loop Gates]
+        ClarificationSystem[Clarification System<br/>Agent Questions]
+    end
+    
+    subgraph "Core Module"
+        StageContext[StageContext<br/>Dependency Injection]
+        StageProtocol[StageProtocol<br/>Abstract Base Class]
+        LLMClient[LLM Client<br/>OpenAI Responses API]
+        Messaging[Messaging Service<br/>WebSocket Broadcasting]
+        DataService[Data Service<br/>Dataset Processing]
+        ToolsService[Tools Service<br/>Analysis & Suggestions]
+        ContainerSync[Container Sync<br/>File Download & Storage]
+    end
+    
+    subgraph "Stage Implementations"
+        S1[Stage1Reactive<br/>async run task]
+        S2[Stage2HILSingle<br/>+ Graphiti KG]
+        S3[Stage3HILMulti<br/>+ Sequential Chain]
+        S4[Stage4Autonomous<br/>+ Parallel Agents]
+        S5[Stage5HILMultiAgent<br/>+ Conversation]
+    end
+    
+    subgraph "Agent Subsystem"
+        TeamPool[Team Pool<br/>AgentDefinition Registry]
+        ManagerAgent[Manager Agent<br/>Orchestrator Instructions]
+        SpecialistAgents[Specialist Agents<br/>Role-based Instructions]
+        AgentTools[Agent Tools Mapping<br/>code_interpreter web_search<br/>image_generation file_search]
+    end
+    
+    subgraph "Storage Layer"
+        SessionStore2[SessionStore<br/>save load sessions]
+        DatasetStore2[DatasetStore<br/>save preview export datasets]
+        FileStore[Generated Files Store<br/>PNG CSV SVG storage]
+        TeamSelection[Team Selection Store<br/>Per-session agent teams]
+    end
+    
+    subgraph "Integration Layer"
+        Neo4jClient[Neo4j Client<br/>Direct DB Access]
+        GraphitiClient[Graphiti MCP Client<br/>HTTP to MCP Server]
+        OpenAIFiles[OpenAI Files API<br/>Dataset Upload]
+        OpenAIResponses[OpenAI Responses API<br/>Multi-turn Conversations]
+    end
+    
+    subgraph "Background Services"
+        Keepalive[Container Keepalive<br/>30s Heartbeat]
+        Polling[Container Polling<br/>File Generation Monitor]
+    end
+    
+    WSEndpoint --> WSManager
+    WSManager --> WSHandler
+    WSHandler --> ApprovalSystem
+    WSHandler --> ClarificationSystem
+    WSHandler --> StageContext
+    
+    SessionAPI --> SessionStore2
+    DatasetAPI --> DatasetStore2
+    GraphAPI --> Neo4jClient
+    AgentAPI --> TeamPool
+    
+    StageContext --> S1
+    StageContext --> S2
+    StageContext --> S3
+    StageContext --> S4
+    StageContext --> S5
+    
+    S1 --> LLMClient
+    S2 --> LLMClient
+    S2 --> GraphitiClient
+    S3 --> LLMClient
+    S4 --> ManagerAgent
+    S4 --> OpenAIResponses
+    S5 --> ManagerAgent
+    S5 --> OpenAIResponses
+    
+    ManagerAgent --> SpecialistAgents
+    SpecialistAgents --> AgentTools
+    
+    LLMClient --> OpenAIResponses
+    DataService --> DatasetStore2
+    Messaging --> WSManager
+    
+    ToolsService --> LLMClient
+    
+    S4 --> TeamSelection
+    S5 --> TeamSelection
+    TeamSelection --> SessionStore2
+    
+    OpenAIResponses --> ContainerSync
+    ContainerSync --> Polling
+    Polling --> FileStore
+    Keepalive --> OpenAIResponses
+    
+    FileStore --> SessionStore2
+    
+    GraphitiClient --> Neo4jClient
+    
+    style WSManager fill:#f97316,stroke:#333,stroke-width:2px,color:#fff
+    style StageContext fill:#3b82f6,stroke:#333,stroke-width:2px,color:#fff
+    style LLMClient fill:#10a37f,stroke:#333,stroke-width:2px,color:#fff
+    style ManagerAgent fill:#8b5cf6,stroke:#333,stroke-width:2px,color:#fff
+    style Neo4jClient fill:#008cc1,stroke:#333,stroke-width:2px,color:#fff
+        </div>
+    </div>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology Stack</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        h1 {
+            text-align: center;
+            color: #60a5fa;
+            margin-bottom: 30px;
+        }
+        .diagram-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 0 auto;
+            max-width: 1400px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Technology Stack & Dependencies</h1>
+    <div class="diagram-container">
+        <div class="mermaid">
+graph TB
+    subgraph "Frontend Stack"
+        React[React 18.3.1<br/>UI Framework]
+        TS[TypeScript 5.6.2<br/>Type Safety]
+        Vite[Vite 6.0.1<br/>Build Tool]
+        Router[React Router 7.1.1<br/>Routing]
+        Zustand[Zustand 5.0.2<br/>State Management]
+        TailwindCSS[Tailwind CSS 3.4.17<br/>Styling]
+        FramerMotion[Framer Motion 11.15.0<br/>Animations]
+        Markdown[react-markdown 9.0.1<br/>Rendering]
+        Neo4jNVL[@neo4j-nvl/react 0.13.2<br/>Graph Visualization]
+    end
+    
+    subgraph "Backend Stack"
+        Python[Python 3.11+<br/>Runtime]
+        FastAPI[FastAPI<br/>Web Framework]
+        Uvicorn[Uvicorn<br/>ASGI Server]
+        Pydantic[Pydantic<br/>Data Validation]
+        Websockets[WebSockets<br/>Real-time Protocol]
+        AsyncIO[AsyncIO<br/>Concurrency]
+    end
+    
+    subgraph "AI & LLM Layer"
+        OpenAI[OpenAI SDK<br/>API Client]
+        GPT4[GPT-4/GPT-5<br/>Language Models]
+        ResponsesAPI[Responses API<br/>Multi-turn Conversations]
+        CodeInterpreter[Code Interpreter<br/>Python Execution]
+        DALLE[DALL-E 3<br/>Image Generation]
+        WebSearchTool[Web Search Tool<br/>Information Retrieval]
+    end
+    
+    subgraph "Knowledge Graph Stack"
+        Neo4j[Neo4j 5.x<br/>Graph Database]
+        Bolt[Bolt Protocol<br/>DB Connection]
+        Graphiti[Graphiti Core<br/>Memory Framework]
+        GraphitiMCP[Graphiti MCP Server<br/>HTTP Gateway]
+        MCPProtocol[MCP Protocol<br/>Model Context Protocol]
+    end
+    
+    subgraph "Development Tools"
+        ESLint[ESLint<br/>Code Linting]
+        Prettier[Prettier<br/>Code Formatting]
+        PostCSS[PostCSS<br/>CSS Processing]
+        DotEnv[python-dotenv<br/>Config Management]
+    end
+    
+    subgraph "Storage & Persistence"
+        FileSystem[File System<br/>Local Storage]
+        JSON[JSON<br/>Session Data]
+        CSV[CSV/Pandas<br/>Datasets]
+        PNG[PNG/SVG<br/>Generated Files]
+    end
+    
+    subgraph "Design & UX Libraries"
+        TablerIcons[@tabler/icons-react<br/>Icon System]
+        Lucide[lucide-react<br/>Additional Icons]
+        SyntaxHighlight[react-syntax-highlighter<br/>Code Display]
+        Recharts[Recharts<br/>Frontend Charts]
+    end
+    
+    subgraph "HTTP & Networking"
+        Fetch[Fetch API<br/>HTTP Requests]
+        CORS[CORS Middleware<br/>Cross-origin]
+        WebSocketAPI[WebSocket API<br/>Browser Native]
+    end
+    
+    React --> TS
+    React --> Vite
+    React --> Router
+    React --> Zustand
+    React --> TailwindCSS
+    React --> FramerMotion
+    React --> Markdown
+    React --> Neo4jNVL
+    React --> TablerIcons
+    React --> Lucide
+    React --> SyntaxHighlight
+    React --> Recharts
+    
+    Vite --> ESLint
+    Vite --> PostCSS
+    
+    FastAPI --> Python
+    FastAPI --> Uvicorn
+    FastAPI --> Pydantic
+    FastAPI --> Websockets
+    FastAPI --> AsyncIO
+    FastAPI --> DotEnv
+    FastAPI --> CORS
+    
+    FastAPI --> OpenAI
+    OpenAI --> GPT4
+    OpenAI --> ResponsesAPI
+    ResponsesAPI --> CodeInterpreter
+    ResponsesAPI --> DALLE
+    ResponsesAPI --> WebSearchTool
+    
+    FastAPI --> GraphitiMCP
+    GraphitiMCP --> Graphiti
+    Graphiti --> Neo4j
+    Neo4j --> Bolt
+    GraphitiMCP --> MCPProtocol
+    
+    React --> Fetch
+    React --> WebSocketAPI
+    Fetch --> FastAPI
+    WebSocketAPI --> Websockets
+    
+    FastAPI --> FileSystem
+    FileSystem --> JSON
+    FileSystem --> CSV
+    FileSystem --> PNG
+    
+    CodeInterpreter --> PNG
+    DALLE --> PNG
+    
+    Neo4jNVL --> Neo4j
+    
+    style React fill:#61dafb,stroke:#333,stroke-width:2px,color:#000
+    style FastAPI fill:#009688,stroke:#333,stroke-width:2px,color:#fff
+    style OpenAI fill:#10a37f,stroke:#333,stroke-width:2px,color:#fff
+    style Neo4j fill:#008cc1,stroke:#333,stroke-width:2px,color:#fff
+    style Python fill:#3776ab,stroke:#333,stroke-width:2px,color:#fff
+    style TS fill:#3178c6,stroke:#333,stroke-width:2px,color:#fff
+        </div>
+    </div>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
+

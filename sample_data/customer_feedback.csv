@@ -1,0 +1,7 @@
+customer_id,rating,comment,channel
+101,5,"Love the new dashboard, very intuitive.",email
+102,3,"Performance is slow during peak hours.",chat
+103,4,"Support team was helpful, but docs are lacking.",email
+104,2,"Mobile app crashes on login occasionally.",mobile
+105,5,"Great value for money!",web
+
